@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<script>
+/* ======================================================================
+   PÁGINA INTERMEDIÁRIA DE UM BOTÃO (só passa: conta o clique, se o
+   contador estiver ligado em ../../contador.js, e segue para o destino).
+
+   BOTAO   = o nome que aparece na contagem (o mesmo da pasta ir/<nome>/).
+   DESTINO = para onde o botão leva. O mesmo endereço aparece mais duas
+             vezes neste arquivo (na linha <noscript> e no link do fim):
+             ao trocar, troque os três.
+   ====================================================================== */
+var BOTAO = "cidade";
+var DESTINO = "https://www.amazon.com.br/dp/B0H7P79YM8";
+/* ============================ fim da configuração ===================== */
+
+var jaFoi = false;
+function ir() {
+  if (jaFoi) return;
+  jaFoi = true;
+  /* destino sem endereço válido: volta para a página inicial em vez de quebrar */
+  var ok = /^(https?:\/\/|\.{1,2}\/|\/)/.test(DESTINO);
+  window.location.replace(ok ? DESTINO : "../../");
+}
+/* o id da peça (?p=): só letras, números, ponto, traço e sublinhado, até 32 caracteres */
+function lerP() {
+  var m = /[?&]p=([^&#]*)/.exec(window.location.search);
+  if (!m) return "";
+  var v;
+  try { v = decodeURIComponent(m[1].replace(/\+/g, " ")); } catch (e) { return ""; }
+  return /^[A-Za-z0-9._-]{1,32}$/.test(v) ? v : "";
+}
+/* rede de segurança: se o contador.js demorar ou falhar, a pessoa segue assim mesmo */
+window.setTimeout(ir, 1500);
+</script>
+<script src="../../contador.js" onerror="ir()"></script>
+<script>
+if (typeof contarClique === "function") contarClique(BOTAO, lerP(), ir); else ir();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=https://www.amazon.com.br/dp/B0H7P79YM8"></noscript>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<title>Abrindo…</title>
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:#f4eee2;color:#1c1a22;font:500 1.0625rem/1.4 Nunito,ui-rounded,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;text-align:center}
+a{color:#94570a;font-weight:800}
+@media (prefers-color-scheme:dark){body{background:#16151c;color:#f4eee2}a{color:#f2b23a}}
+</style>
+</head>
+<body>
+<p>Abrindo… <a href="https://www.amazon.com.br/dp/B0H7P79YM8">Se não abrir, toque aqui.</a></p>
+</body>
+</html>

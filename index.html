@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<script>
+/* ======================================================================
+   CONFIGURAÇÃO DA PÁGINA (a única parte deste arquivo que se edita)
+
+   Os dois botões abaixo ficam DESLIGADOS até existir um destino.
+   Desligado = o botão não aparece na página.
+   Para ligar um deles, siga o README.md (seção "Ligar os dois botões"):
+   primeiro crie a página intermediária em ir/<nome>/ e só depois troque
+   "ligado" para true.
+
+   a_partir_de (opcional, AAAA-MM-DD): mesmo ligado, o botão só aparece
+   a partir desse dia, pelo relógio de quem abre a página.
+   ====================================================================== */
+var PAGINA = {
+  botoes: [
+    {
+      nome: "roteiro",
+      ligado: false,
+      texto: "Roteiro grátis para ler com crianças",
+      destino: "ir/roteiro/",
+      a_partir_de: "2026-12-15"
+    },
+    {
+      nome: "aviso",
+      ligado: false,
+      texto: "Me avise do próximo livro",
+      destino: "ir/aviso/",
+      a_partir_de: ""
+    }
+  ]
+};
+/* ============================ fim da configuração ===================== */
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Livros · Thiago Ronda</title>
+<meta name="description" content="A Menina e as Seis Lanternas, para ler junto com uma criança, e A Cidade que Proibiu o Escuro, fantasia em e-book. Os dois livros de Thiago Ronda, com o link da Amazon.">
+<!-- Nada nesta página chama terceiros: sem fontes externas, sem script de fora, sem cookies. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f4eee2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16151c" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Thiago Ronda">
+<meta property="og:title" content="Livros · Thiago Ronda">
+<meta property="og:description" content="A Menina e as Seis Lanternas, para ler junto com uma criança, e A Cidade que Proibiu o Escuro, fantasia em e-book.">
+<!-- A PREENCHER QUANDO A PÁGINA TIVER ENDEREÇO (o Open Graph exige endereço completo; veja o README):
+<meta property="og:url" content="https://ENDERECO-DA-PAGINA/">
+<meta property="og:image" content="https://ENDERECO-DA-PAGINA/capas/lanternas.jpg">
+<meta property="og:image:width" content="900">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="Capa do livro A Menina e as Seis Lanternas.">
+-->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316151c'/%3E%3Crect x='12' y='29' width='40' height='6' rx='3' fill='%23f2b23a'/%3E%3C/svg%3E">
+<style>
+/* Mesma família das peças do Instagram: frase em Charter, rótulo numa sans arredondada
+   (Nunito nas peças; aqui, a sans do sistema), fio âmbar, uma cor por livro.
+   Tokens de instagram-revisao/07-identidade-visual.md. */
+:root{
+  --serifa:Charter,"Bitstream Charter","Charis SIL","Iowan Old Style",Georgia,"Noto Serif",serif;
+  --sans:Nunito,ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --lume:#f2b23a;
+  --tinta:#16151c;
+  /* autor, fundo claro ("papel") */
+  --bg:#f4eee2;--fg:#1c1a22;--ac:#94570a;--ap:#4a4654;--fio:#d08f1c;
+}
+/* Tema claro: Lanternas no creme da página do livro, a Cidade na pedra à noite
+   (como nas peças de objeto: quadrada clara, retrato escuro). */
+.tema-lanternas{--bg:#fff6e0;--fg:#2a2154;--ac:#7a3896;--ap:#4b4370;--fio:#e0a21e;--borda:rgba(42,33,84,.16);--botao-borda:rgba(148,87,10,.75);--sombra:0 18px 38px rgba(42,33,84,.30),0 4px 10px rgba(42,33,84,.18)}
+.tema-cidade{--bg:#1d1e26;--fg:#ece4d3;--ac:#e8a23c;--ap:#b9b8c6;--fio:#e8a23c;--borda:transparent;--botao-borda:transparent;--sombra:0 20px 44px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.07)}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#16151c;--fg:#f4eee2;--ac:#f2b23a;--ap:#c4bed0;--fio:#f2b23a}
+  /* Tema escuro: Lanternas no violeta da noite de lanterna, a Cidade na pedra à noite. */
+  .tema-lanternas{--bg:#2a2154;--fg:#fff6e0;--ac:#f7e35a;--ap:#d6cdef;--fio:#f7e35a;--borda:transparent;--botao-borda:transparent;--sombra:0 20px 44px rgba(0,0,0,.50),0 0 0 1px rgba(255,255,255,.07)}
+  .tema-cidade{--borda:rgba(236,228,211,.18)}
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:1rem;line-height:1.4;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,p{margin:0}
+.pagina{max-width:920px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(36px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
+
+/* o fio de luz: a marca fixa do autor */
+.fio{display:block;width:48px;height:4px;border-radius:2px;background:var(--fio)}
+.rotulo{font-family:var(--sans);font-weight:800;font-size:.8125rem;line-height:1.2;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)}
+
+.topo{padding:6px 4px 26px}
+.topo .rotulo{margin-top:14px}
+.frase{margin-top:10px;font-family:var(--serifa);font-weight:700;font-size:1.75rem;line-height:1.14;letter-spacing:-.012em;text-wrap:balance;max-width:21em}
+
+.livros{display:grid;gap:18px}
+.livro{display:flex;flex-direction:column;background:var(--bg);color:var(--fg);border:1px solid var(--borda);border-radius:22px;padding:26px 22px 22px}
+.livro .rotulo{margin-top:14px}
+.livro h2{margin-top:8px;font-family:var(--serifa);font-weight:700;font-size:1.75rem;line-height:1.1;letter-spacing:-.012em;text-wrap:balance}
+.linha{margin-top:10px;font-family:var(--serifa);font-size:1.1875rem;line-height:1.32;text-wrap:pretty}
+.moldura{display:flex;align-items:center;justify-content:center;margin:26px 0 24px}
+.capa{display:block;height:auto;border-radius:3px;box-shadow:var(--sombra);background:rgba(127,127,127,.15)}
+.capa-quadrada{width:min(74%,300px)}
+.capa-retrato{width:min(54%,220px)}
+.ficha{margin-top:auto;text-align:center;text-wrap:balance}
+.fatos{font-weight:700;font-size:.9375rem;line-height:1.35}
+.creditos{margin-top:4px;font-weight:500;font-size:.875rem;line-height:1.4;color:var(--ap)}
+
+.botao{display:flex;align-items:center;justify-content:center;min-height:58px;margin-top:18px;padding:14px 20px;border-radius:16px;border:1.5px solid var(--botao-borda,transparent);background:var(--lume);color:var(--tinta);font-family:var(--sans);font-weight:800;font-size:1.125rem;line-height:1.2;letter-spacing:.005em;text-align:center;text-wrap:balance;text-decoration:none;-webkit-tap-highlight-color:transparent;transition:transform .12s ease,filter .12s ease}
+.botao:hover{filter:brightness(1.05)}
+.botao:active{transform:scale(.985);filter:brightness(.96)}
+.botao:focus-visible,.botao-contorno:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
+.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+
+/* os botões que ainda não têm destino (desligados na configuração: não entram na página) */
+.extras{display:grid;gap:12px;margin-top:22px}
+.extras[hidden]{display:none}
+.botao-contorno{margin-top:0;background:transparent;color:var(--fg);border:2px solid var(--ac)}
+
+.rodape{padding:34px 4px 0;text-align:center}
+.assinatura{font-family:var(--sans);font-weight:800;font-size:.75rem;line-height:1.2;letter-spacing:.32em;text-transform:uppercase;color:var(--ap)}
+
+@media (min-width:480px){
+  .pagina{padding-left:28px;padding-right:28px}
+  .frase{font-size:2rem}
+}
+@media (min-width:760px){
+  .pagina{padding-top:56px}
+  .topo{padding-bottom:36px}
+  .frase{font-size:2.5rem}
+  .livros{grid-template-columns:1fr 1fr;gap:24px}
+  .livro{padding:32px 30px 28px}
+  .moldura{height:330px}
+  .capa-quadrada{width:auto;height:300px}
+  .capa-retrato{width:auto;height:330px}
+  .extras{grid-template-columns:1fr 1fr;gap:24px}
+}
+@media (prefers-reduced-motion:reduce){.botao{transition:none}}
+</style>
+</head>
+<body>
+<div class="pagina">
+
+  <header class="topo">
+    <span class="fio" aria-hidden="true"></span>
+    <h1 class="rotulo">Livros de Thiago Ronda</h1>
+    <p class="frase">Histórias sobre luz, escuro e o que a gente aprende a ver.</p>
+  </header>
+
+  <main>
+    <div class="livros">
+
+      <article class="livro tema-lanternas" aria-labelledby="titulo-lanternas">
+        <span class="fio" aria-hidden="true"></span>
+        <p class="rotulo">Infantil</p>
+        <h2 id="titulo-lanternas">A Menina e as Seis Lanternas</h2>
+        <p class="linha">Para ler junto com uma criança e conversar depois.</p>
+        <div class="moldura">
+          <img class="capa capa-quadrada" src="capas/lanternas.jpg" width="900" height="900" decoding="async" fetchpriority="high"
+               alt="Capa de A Menina e as Seis Lanternas: uma menina de cabelo loiro segura uma lanterna acesa numa rua à noite, com sombras de olhos brilhantes sobre os telhados.">
+        </div>
+        <div class="ficha">
+          <p class="fatos">Livro impresso · 52 páginas</p>
+          <p class="creditos">Ilustrações de Isabel Febrônio · Marini Editora</p>
+        </div>
+        <a class="botao" data-ir href="ir/lanternas/">Ver na Amazon<span class="vh">: A Menina e as Seis Lanternas</span></a>
+      </article>
+
+      <article class="livro tema-cidade" aria-labelledby="titulo-cidade">
+        <span class="fio" aria-hidden="true"></span>
+        <p class="rotulo">Fantasia</p>
+        <h2 id="titulo-cidade">A Cidade que Proibiu o Escuro</h2>
+        <p class="linha">Fantasia para quem desconfia das verdades organizadas demais.</p>
+        <div class="moldura">
+          <img class="capa capa-retrato" src="capas/cidade.jpg" width="586" height="900" decoding="async" loading="lazy"
+               alt="Capa de A Cidade que Proibiu o Escuro: uma torre no fim de uma avenida de prédios, sob um céu cinza com constelações, e uma fileira de velas acesas no chão.">
+        </div>
+        <div class="ficha">
+          <p class="fatos">E-book na Amazon, com amostra grátis</p>
+        </div>
+        <a class="botao" data-ir href="ir/cidade/">Ver na Amazon<span class="vh">: A Cidade que Proibiu o Escuro</span></a>
+      </article>
+
+    </div>
+
+    <nav class="extras" id="extras" aria-label="Mais" hidden></nav>
+  </main>
+
+  <footer class="rodape">
+    <p class="assinatura">Thiago Ronda</p>
+  </footer>
+
+</div>
+<script>
+/* Dois trabalhos, sem cookie e sem guardar nada no aparelho:
+   1) pôr na página os botões ligados na configuração do topo;
+   2) repassar o ?p=<id da peça> recebido para os links dos botões.
+   Sem JavaScript os botões da Amazon funcionam do mesmo jeito (só não levam o ?p=). */
+(function () {
+  "use strict";
+
+  /* O id da peça: só letras, números, ponto, traço e sublinhado, até 32 caracteres.
+     Qualquer outra coisa é descartada, para nunca repassar um dado que não seja o id. */
+  function lerP() {
+    var m = /[?&]p=([^&#]*)/.exec(window.location.search);
+    if (!m) return "";
+    var v;
+    try { v = decodeURIComponent(m[1].replace(/\+/g, " ")); } catch (e) { return ""; }
+    return /^[A-Za-z0-9._-]{1,32}$/.test(v) ? v : "";
+  }
+
+  function hoje() {
+    var d = new Date();
+    function dois(n) { return (n < 10 ? "0" : "") + n; }
+    return d.getFullYear() + "-" + dois(d.getMonth() + 1) + "-" + dois(d.getDate());
+  }
+
+  var area = document.getElementById("extras");
+  var lista = (window.PAGINA && PAGINA.botoes) || [];
+  for (var i = 0; i < lista.length; i++) {
+    var b = lista[i];
+    if (!b || b.ligado !== true || !b.destino || !b.texto) continue;
+    if (b.a_partir_de && hoje() < b.a_partir_de) continue;
+    var a = document.createElement("a");
+    a.className = "botao botao-contorno";
+    a.setAttribute("data-ir", "");
+    a.href = b.destino;
+    a.textContent = b.texto;
+    area.appendChild(a);
+  }
+  if (area.children.length) area.hidden = false;
+
+  var p = lerP();
+  if (p) {
+    var links = document.querySelectorAll("a[data-ir]");
+    for (var j = 0; j < links.length; j++) {
+      var h = links[j].getAttribute("href");
+      links[j].setAttribute("href", h + (h.indexOf("?") < 0 ? "?" : "&") + "p=" + encodeURIComponent(p));
+    }
+  }
+})();
+</script>
+</body>
+</html>
